@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b32">
+<title>SIA Masjid — Kelompok 11</title>
+<style>
+:root{--green:#123b32;--green2:#1d5b49;--mint:#e8f3ed;--gold:#d8b56d;--bg:#f5f7f5;--ink:#172923;--muted:#73817a;--line:#e5ebe6;--white:#fff;--red:#b94b4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+aside{background:var(--green);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:26px}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px}.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--gold);color:var(--green);display:grid;place-items:center;font-size:23px;font-weight:800}.brand strong{display:block;font-size:16px}.brand small{color:#c5d9cf}
+nav{display:grid;gap:7px}.nav-btn{border:0;background:transparent;color:#d5e3dc;text-align:left;padding:12px 14px;border-radius:11px;display:flex;gap:12px;align-items:center}.nav-btn.active,.nav-btn:hover{background:#ffffff1c;color:#fff}.nav-btn span:first-child{width:22px;text-align:center}.side-note{margin-top:auto;border:1px solid #ffffff30;border-radius:14px;padding:14px;color:#d5e3dc;font-size:12px}
+main{min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.topbar small{color:var(--muted)}.profile{display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:700}
+.content{padding:30px 34px;max-width:1400px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}.heading h1{margin:0;font-size:27px;letter-spacing:-.6px}.heading p{margin:5px 0;color:var(--muted)}.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--green2);color:#fff;font-weight:650}.btn.secondary{background:#edf3ef;color:var(--green)}.btn.gold{background:var(--gold);color:#26352e}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 3px 14px #173b2b08}.stat-label{color:var(--muted);font-size:13px}.stat-value{font-size:25px;font-weight:750;margin:8px 0 2px;letter-spacing:-.5px}.stat-foot{font-size:12px;color:var(--green2)}.stat-icon{float:right;width:37px;height:37px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:18px}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}.panel h2{font-size:17px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.bar-row{display:grid;grid-template-columns:90px 1fr 105px;align-items:center;gap:10px;margin:15px 0;font-size:13px}.track{height:9px;background:#edf1ed;border-radius:99px;overflow:hidden}.fill{height:100%;background:var(--green2);border-radius:99px}.fund-list{display:grid;gap:15px}.fund{display:flex;justify-content:space-between;gap:10px;padding-bottom:13px;border-bottom:1px solid var(--line)}.fund:last-child{border:0;padding:0}.fund small{display:block;color:var(--muted)}.fund b{font-size:14px}
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:620px}.table th,.table td{text-align:left;padding:13px 11px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);font-weight:650;background:#fafcfb}.pill{display:inline-block;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:700;background:#e8f3ed;color:#23634c}.pill.out{background:#fff0ec;color:#a24c37}.pill.pending{background:#fff6df;color:#8c6b22}
+.page{display:none}.page.active{display:block}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.toolbar input,.toolbar select,.field input,.field select{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fff;color:var(--ink)}.toolbar input{min-width:190px}
+.modal-back{position:fixed;inset:0;background:#10271f88;display:none;place-items:center;padding:18px;z-index:5}.modal-back.show{display:grid}.modal{background:#fff;border-radius:17px;padding:23px;width:min(480px,100%);box-shadow:0 20px 60px #0003}.modal h2{margin:0 0 18px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;color:var(--muted)}.field input,.field select{width:100%}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+.empty{text-align:center;color:var(--muted);padding:28px}.notice{background:#fff8e8;border:1px solid #f0dfb5;color:#725b2a;border-radius:12px;padding:12px 14px;font-size:12px;margin-top:18px}
+@media(max-width:950px){.app{grid-template-columns:1fr}aside{padding:12px 14px;gap:10px}.brand{padding:2px 5px}.brand-mark{width:35px;height:35px}.brand strong{font-size:14px}nav{display:flex;overflow:auto;gap:5px}.nav-btn{white-space:nowrap;padding:9px 11px;font-size:12px}.side-note{display:none}.topbar{height:58px;padding:0 18px}.content{padding:22px 17px}.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:430px){.heading{display:block}.heading .btn{margin-top:12px}.stat-value{font-size:21px}.cards{gap:10px}.card{padding:14px}.topbar{padding:0 15px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><div class="brand-mark">☪</div><div><strong>SIA Masjid</strong><small>Kelompok 11 · Kelas D</small></div></div>
+  <nav>
+    <button class="nav-btn active" data-page="dashboard"><span>▦</span> Dashboard</button>
+    <button class="nav-btn" data-page="transactions"><span>⇄</span> Transaksi</button>
+    <button class="nav-btn" data-page="funds"><span>◈</span> Jenis Dana</button>
+    <button class="nav-btn" data-page="reports"><span>▤</span> Laporan</button>
+  </nav>
+  <div class="side-note">“Mengelola amanah umat dengan transparan, tertib, dan bertanggung jawab.”</div>
+</aside>
+<main>
+  <header class="topbar"><div><b id="topTitle">Dashboard</b></div><div class="profile"><div class="avatar">11</div><div><b style="font-size:13px">Kelompok 11</b><br><small>Kelas D</small></div></div></header>
+  <div class="content">
+    <section class="page active" id="dashboard">
+      <div class="heading"><div><h1>Ringkasan Keuangan</h1><p>Pantau amanah dana masjid dalam satu tempat.</p></div><button class="btn" onclick="openModal()">＋ Tambah transaksi</button></div>
+      <div class="cards">
+        <div class="card"><div class="stat-icon">↗</div><div class="stat-label">Total pemasukan</div><div class="stat-value" id="income">Rp 0</div><div class="stat-foot">Seluruh penerimaan tercatat</div></div>
+        <div class="card"><div class="stat-icon">↘</div><div class="stat-label">Total pengeluaran</div><div class="stat-value" id="expense">Rp 0</div><div class="stat-foot">Pengeluaran tercatat</div></div>
+        <div class="card"><div class="stat-icon">▣</div><div class="stat-label">Saldo bersih</div><div class="stat-value" id="balance">Rp 0</div><div class="stat-foot">Pemasukan dikurangi pengeluaran</div></div>
+        <div class="card"><div class="stat-icon">☷</div><div class="stat-label">Jumlah transaksi</div><div class="stat-value" id="count">0</div><div class="stat-foot">Data pada perangkat ini</div></div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><h2>Arus kas</h2><p class="sub">Perbandingan total pemasukan dan pengeluaran</p><div class="bar-row"><span>Pemasukan</span><div class="track"><div class="fill" id="incomeBar" style="width:0%"></div></div><b id="incomeBarText">Rp 0</b></div><div class="bar-row"><span>Pengeluaran</span><div class="track"><div class="fill" id="expenseBar" style="width:0%;background:#d8b56d"></div></div><b id="expenseBarText">Rp 0</b></div><div class="notice">Data transaksi tersimpan di browser perangkat ini.</div></div>
+        <div class="panel"><h2>Jenis dana</h2><p class="sub">Saldo dihitung dari transaksi yang dimasukkan</p><div class="fund-list" id="fundSummary"></div></div>
+      </div>
+      <div class="panel" style="margin-top:18px"><h2>Transaksi terbaru</h2><p class="sub">Lima transaksi terakhir</p><div class="table-wrap"><table class="table"><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Jenis dana</th><th>Tipe</th><th>Nominal</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+    </section>
+    <section class="page" id="transactions">
+      <div class="heading"><div><h1>Data Transaksi</h1><p>Catat penerimaan dan pengeluaran dana masjid.</p></div><button class="btn" onclick="openModal()">＋ Tambah transaksi</button></div>
+      <div class="panel"><div class="toolbar"><input id="search" placeholder="Cari keterangan..." oninput="render()"><select id="filterType" onchange="render()"><option value="">Semua tipe</option><option>Masuk</option><option>Keluar</option></select><select id="filterFund" onchange="render()"><option value="">Semua dana</option><option>Infak</option><option>Donasi</option><option>Zakat</option><option>Wakaf</option><option>Operasional</option><option>Kegiatan</option></select></div><div class="table-wrap"><table class="table"><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Jenis dana</th><th>Tipe</th><th>Nominal</th><th>Aksi</th></tr></thead><tbody id="allRows"></tbody></table></div></div>
+    </section>
+    <section class="page" id="funds">
+      <div class="heading"><div><h1>Jenis Dana</h1><p>Pisahkan pencatatan sesuai sumber dan peruntukan dana.</p></div></div>
+      <div class="cards" id="fundCards"></div>
+      <div class="notice">Dana zakat, wakaf, serta infak terikat perlu dicatat terpisah sesuai ketentuan dan peruntukannya. Pastikan setiap transaksi memiliki bukti pendukung dan otorisasi yang sesuai.</div>
+    </section>
+    <section class="page" id="reports">
+      <div class="heading"><div><h1>Laporan Keuangan</h1><p>Ringkasan akuntabilitas penerimaan dan pengeluaran.</p></div><button class="btn secondary" onclick="window.print()">Cetak laporan</button></div>
+      <div class="cards"><div class="card"><div class="stat-label">Penerimaan</div><div class="stat-value" id="rIncome">Rp 0</div></div><div class="card"><div class="stat-label">Pengeluaran</div><div class="stat-value" id="rExpense">Rp 0</div></div><div class="card"><div class="stat-label">Saldo</div><div class="stat-value" id="rBalance">Rp 0</div></div><div class="card"><div class="stat-label">Transaksi</div><div class="stat-value" id="rCount">0</div></div></div>
+      <div class="panel"><h2>Rincian berdasarkan jenis dana</h2><p class="sub">Total pemasukan dikurangi pengeluaran pada setiap kategori.</p><div class="table-wrap"><table class="table"><thead><tr><th>Jenis dana</th><th>Pemasukan</th><th>Pengeluaran</th><th>Saldo</th></tr></thead><tbody id="reportRows"></tbody></table></div></div>
+    </section>
+  </div>
+</main>
+</div>
+<div class="modal-back" id="modal">
+ <div class="modal"><h2>Tambah transaksi</h2>
+  <div class="field"><label>Tanggal</label><input type="date" id="date"></div>
+  <div class="field"><label>Keterangan</label><input id="description" placeholder="Contoh: Infak Jumat pekan pertama"></div>
+  <div class="field"><label>Tipe transaksi</label><select id="type"><option>Masuk</option><option>Keluar</option></select></div>
+  <div class="field"><label>Jenis dana</label><select id="fund"><option>Infak</option><option>Donasi</option><option>Zakat</option><option>Wakaf</option><option>Operasional</option><option>Kegiatan</option></select></div>
+  <div class="field"><label>Nominal (Rp)</label><input type="number" min="1" id="amount" placeholder="Contoh: 150000"></div>
+  <div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Batal</button><button class="btn" onclick="addTransaction()">Simpan transaksi</button></div>
+ </div>
+</div>
+<script>
+const funds=['Infak','Donasi','Zakat','Wakaf','Operasional','Kegiatan'];
+const demoTransactions = [
+ {id:'demo-01',date:'2026-12-15',type:'Masuk',fund:'Infak',description:'Infak Jumat pekan kedua',amount:1250000},
+ {id:'demo-02',date:'2026-12-14',type:'Masuk',fund:'Donasi',description:'Donasi jamaah untuk kegiatan masjid',amount:750000},
+ {id:'demo-03',date:'2026-12-12',type:'Masuk',fund:'Zakat',description:'Penerimaan zakat maal (simulasi)',amount:1500000},
+ {id:'demo-04',date:'2026-12-10',type:'Keluar',fund:'Operasional',description:'Pembelian perlengkapan kebersihan',amount:325000},
+ {id:'demo-05',date:'2026-12-08',type:'Masuk',fund:'Wakaf',description:'Wakaf untuk perawatan fasilitas',amount:2000000},
+ {id:'demo-06',date:'2026-12-06',type:'Keluar',fund:'Kegiatan',description:'Konsumsi kajian rutin',amount:450000},
+ {id:'demo-07',date:'2026-12-05',type:'Masuk',fund:'Infak',description:'Infak kotak amal pekanan',amount:875000},
+ {id:'demo-08',date:'2026-12-03',type:'Keluar',fund:'Operasional',description:'Tagihan listrik dan air',amount:280000}
+];
+let transactions=JSON.parse(localStorage.getItem('siaMasjidTransactions')||'null');
+if (!Array.isArray(transactions)) {
+ transactions = demoTransactions;
+ localStorage.setItem('siaMasjidTransactions', JSON.stringify(transactions));
+}
+const rupiah=n=>'Rp '+Number(n).toLocaleString('id-ID');
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function totals(){let income=0,expense=0;transactions.forEach(t=>t.type==='Masuk'?income+=t.amount:expense+=t.amount);return{income,expense,balance:income-expense}}
+function rows(list,withAction=false){if(!list.length)return `<tr><td colspan="${withAction?6:5}" class="empty">Belum ada transaksi. Klik “Tambah transaksi” untuk menambahkan data simulasi.</td></tr>`;return list.map(t=>`<tr><td>${safe(t.date)}</td><td><b>${safe(t.description)}</b></td><td>${safe(t.fund)}</td><td><span class="pill ${t.type==='Keluar'?'out':''}">${t.type}</span></td><td><b>${rupiah(t.amount)}</b></td>${withAction?`<td><button class="btn secondary" style="padding:6px 9px" onclick="removeTransaction('${t.id}')">Hapus</button></td>`:''}</tr>`).join('')}
+function render(){let x=totals();['income','rIncome'].forEach(id=>document.getElementById(id).textContent=rupiah(x.income));['expense','rExpense'].forEach(id=>document.getElementById(id).textContent=rupiah(x.expense));['balance','rBalance'].forEach(id=>document.getElementById(id).textContent=rupiah(x.balance));['count','rCount'].forEach(id=>document.getElementById(id).textContent=transactions.length);
+let max=Math.max(x.income,x.expense,1);document.getElementById('incomeBar').style.width=(x.income/max*100)+'%';document.getElementById('expenseBar').style.width=(x.expense/max*100)+'%';document.getElementById('incomeBarText').textContent=rupiah(x.income);document.getElementById('expenseBarText').textContent=rupiah(x.expense);
+document.getElementById('recentRows').innerHTML=rows([...transactions].reverse().slice(0,5));let q=(document.getElementById('search')?.value||'').toLowerCase(),ty=document.getElementById('filterType')?.value||'',fu=document.getElementById('filterFund')?.value||'';let filtered=[...transactions].reverse().filter(t=>t.description.toLowerCase().includes(q)&&(!ty||t.type===ty)&&(!fu||t.fund===fu));document.getElementById('allRows').innerHTML=rows(filtered,true);
+document.getElementById('fundSummary').innerHTML=funds.map(f=>{let a=transactions.filter(t=>t.fund===f&&t.type==='Masuk').reduce((s,t)=>s+t.amount,0),b=transactions.filter(t=>t.fund===f&&t.type==='Keluar').reduce((s,t)=>s+t.amount,0);return `<div class="fund"><div><b>${f}</b><small>Pemasukan ${rupiah(a)} · Pengeluaran ${rupiah(b)}</small></div><b>${rupiah(a-b)}</b></div>`}).join('');
+document.getElementById('fundCards').innerHTML=funds.map(f=>{let a=transactions.filter(t=>t.fund===f&&t.type==='Masuk').reduce((s,t)=>s+t.amount,0),b=transactions.filter(t=>t.fund===f&&t.type==='Keluar').reduce((s,t)=>s+t.amount,0);return `<div class="card"><div class="stat-label">${f}</div><div class="stat-value">${rupiah(a-b)}</div><div class="stat-foot">Masuk ${rupiah(a)} · Keluar ${rupiah(b)}</div></div>`}).join('');
+document.getElementById('reportRows').innerHTML=funds.map(f=>{let a=transactions.filter(t=>t.fund===f&&t.type==='Masuk').reduce((s,t)=>s+t.amount,0),b=transactions.filter(t=>t.fund===f&&t.type==='Keluar').reduce((s,t)=>s+t.amount,0);return `<tr><td>${f}</td><td>${rupiah(a)}</td><td>${rupiah(b)}</td><td><b>${rupiah(a-b)}</b></td></tr>`}).join('');
+}
+function openModal(){document.getElementById('modal').classList.add('show');document.getElementById('date').value=new Date().toISOString().slice(0,10)}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function addTransaction(){let description=document.getElementById('description').value.trim(),amount=Number(document.getElementById('amount').value);if(!description||!amount||amount<1){alert('Isi keterangan dan nominal yang valid.');return}transactions.push({id:Date.now().toString(),date:document.getElementById('date').value,type:document.getElementById('type').value,fund:document.getElementById('fund').value,description,amount});localStorage.setItem('siaMasjidTransactions',JSON.stringify(transactions));document.getElementById('description').value='';document.getElementById('amount').value='';closeModal();render()}
+function removeTransaction(id){if(confirm('Hapus transaksi ini?')){transactions=transactions.filter(t=>t.id!==id);localStorage.setItem('siaMasjidTransactions',JSON.stringify(transactions));render()}}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active');document.getElementById('topTitle').textContent=b.textContent.trim()}));
+render();
+</script>
+</body></html>
